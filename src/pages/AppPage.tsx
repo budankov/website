@@ -96,9 +96,23 @@ function AppPage() {
           </div>
         </div>
         <div className="detail-footer">
-          <Link to={`/${projectId}/privacy`} className="privacy-link">
-            Privacy Policy
-          </Link>
+          {project.staticPages?.includes("privacy") ? (
+            <a href={`/${projectId}/privacy/`} className="privacy-link">
+              Privacy Policy
+            </a>
+          ) : (
+            <Link to={`/${projectId}/privacy`} className="privacy-link">
+              Privacy Policy
+            </Link>
+          )}
+          {project.staticPages?.includes("terms") && (
+            <>
+              <span className="legal-sep">·</span>
+              <a href={`/${projectId}/terms/`} className="privacy-link">
+                Terms of Use
+              </a>
+            </>
+          )}
         </div>
       </div>
     </Layout>

@@ -14,10 +14,13 @@ export interface Project {
   appstore: string;
   googleplay: string;
   privacy: Privacy[];
+  /** Legal pages kept as plain HTML in public/<id>/ (the apps link to them). */
+  staticPages?: ("privacy" | "terms")[];
 }
 
 export const projects: Record<string, Project> = {
   teneo: {
+    staticPages: ["privacy", "terms"],
     id: "teneo",
     name: "Teneo: Flashcards",
     image: "/App_Teneo.png",
@@ -113,6 +116,7 @@ export const projects: Record<string, Project> = {
     ],
   },
   learnpdr: {
+    staticPages: ["privacy"],
     id: "learnpdr",
     name: "LearnPDR",
     image: "/App_LearnPDR.png",

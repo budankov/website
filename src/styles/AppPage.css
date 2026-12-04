@@ -254,6 +254,11 @@
   text-decoration: underline;
 }
 
+.legal-sep {
+  margin: 0 12px;
+  color: rgba(255, 255, 255, 0.3);
+}
+
 .project-detail-error {
   text-align: center;
   padding: 60px 20px;
